@@ -1,5 +1,6 @@
 import { Train, Clock, Wallet, Camera } from 'lucide-react';
 import type { BaseCityItem } from '@/types';
+import { beijingLiveScene } from '@/static/liveScene/beijing';
 import JiNanHome from '@/assets/city/jinan/home.jpg';
 import JiNanExclusive1 from '@/assets/city/jinan/exclusiveImg/exclusive1.jpg';
 import JiNanExclusive2 from '@/assets/city/jinan/exclusiveImg/exclusive2.jpg';
@@ -934,6 +935,7 @@ export const allCities: BaseCityItem[] = [
     address: '鸟巢文化中心',
     image: BeiJingHome,
     date: '2025年07月04日',
+    liveScene: beijingLiveScene,
     description:
       '在首都的夜空下，与万千歌迷共同见证JJ20的震撼现场。故宫的红墙、长城的雄伟，都成为这次旅程的美好记忆。',
     memory: '那一晚，八万人的大合唱响彻鸟巢上空，仿佛整个北京都在为JJ欢呼',

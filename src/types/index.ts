@@ -1,4 +1,7 @@
 import { LucideIcon } from 'lucide-react';
+import type { LiveSceneConfig } from './liveScene';
+
+export * from './liveScene';
 
 export interface VideoItem {
   title: string;
@@ -57,6 +60,8 @@ export interface BaseCityItem extends BaseItem {
   attractions?: BaseItem[];
   foods?: BaseItem[];
   travels?: BaseItem[];
+  /** 是否展示「现场还原」三维演唱会场景（提供配置即展示） */
+  liveScene?: LiveSceneConfig;
 }
 
 export interface TimelineItem extends BaseCityItem {
