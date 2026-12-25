@@ -13,6 +13,7 @@ module.exports = {
     'commitlint.config.ts',
     'postcss.config.mjs',
     'vite.config.ts',
+    'src/services/openapis',
   ],
   parser: '@typescript-eslint/parser',
   plugins: ['react', 'react-hooks', '@typescript-eslint', 'react-refresh', 'jsx-a11y'],

@@ -1,0 +1,4 @@
+/src/services/openapis/.gitignore
+/src/services/openapis/.npmignore
+/src/services/openapis/git_push.sh
+/src/services/openapis/package.json
