@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "票根珍藏",
   "Common.Header.NavBar.Collection": "收藏柜",
   "Common.Header.NavBar.Music.List": "新歌集锦",
+  "Common.Header.NavBar.Login": "登录",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 {{name}}站",
   "Common.Music.Playing": "正在播放",
   "Common.Music.Paused": "已暂停",

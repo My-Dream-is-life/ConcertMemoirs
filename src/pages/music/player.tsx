@@ -52,7 +52,6 @@ const MusicPlayer = () => {
   const lyricsContainerRef = useRef<HTMLDivElement | null>(null);
 
   const currentMusic = useMemo(() => music[curMusicIdx], [curMusicIdx]);
-  const particles = useMemo(() => <BaseParticles />, []);
   const lyrics = useMemo(() => {
     return currentMusic ? getLyrics(music, currentMusic.id) : [];
   }, [currentMusic]);
@@ -159,7 +158,9 @@ const MusicPlayer = () => {
         />
       </div>
 
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">{particles}</div>
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <BaseParticles />
+      </div>
 
       <header className="relative z-20 flex items-center justify-between px-6 py-4">
         <button

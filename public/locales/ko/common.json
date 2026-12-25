@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "티켓 보관함",
   "Common.Header.NavBar.Collection": "콜렉션",
   "Common.Header.NavBar.Music.List": "신곡 모음",
+  "Common.Header.NavBar.Login": "로그인",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 {{name}} 공연",
   "Common.Music.Playing": "재생 중",
   "Common.Music.Paused": "일시정지",

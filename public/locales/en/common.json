@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "Ticket Stash",
   "Common.Header.NavBar.Collection": "Collection",
   "Common.Header.NavBar.Music.List": "New Songs Highlights",
+  "Common.Header.NavBar.Login": "Sign In",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 {{name}} Stop",
   "Common.Music.Playing": "Now Playing",
   "Common.Music.Paused": "Paused",

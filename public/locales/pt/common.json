@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "Coleção de Ingressos",
   "Common.Header.NavBar.Collection": "Vitrine de Coleção",
   "Common.Header.NavBar.Music.List": "Destaques de Novas Músicas",
+  "Common.Header.NavBar.Login": "Entrar",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 {{name}}",
   "Common.Music.Playing": "Reproduzindo",
   "Common.Music.Paused": "Pausado",

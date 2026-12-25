@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "Collection de billets",
   "Common.Header.NavBar.Collection": "Vitrine de collection",
   "Common.Header.NavBar.Music.List": "Sélection des nouvelles chansons",
+  "Common.Header.NavBar.Login": "Connexion",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 – Arrêt {{name}}",
   "Common.Music.Playing": "En cours de lecture",
   "Common.Music.Paused": "En pause",

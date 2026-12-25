@@ -5,6 +5,7 @@
   "Common.Header.NavBar.Tickets": "チケット収蔵",
   "Common.Header.NavBar.Collection": "コレクション",
   "Common.Header.NavBar.Music.List": "新曲集",
+  "Common.Header.NavBar.Login": "ログイン",
   "Common.Concert.Detail.Title": "{{artist}} JJ20 {{name}}公演",
   "Common.Music.Playing": "再生中",
   "Common.Music.Paused": "一時停止中",

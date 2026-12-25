@@ -15,6 +15,7 @@ export const useNavBar = () => {
     { path: ROUTER_PATH.TICKETS, label: t('Common.Header.NavBar.Tickets') },
     { path: ROUTER_PATH.COLLECTION, label: t('Common.Header.NavBar.Collection') },
     { path: ROUTER_PATH.MUSIC_LIST, label: t('Common.Header.NavBar.Music.List') },
+    { path: ROUTER_PATH.LOGIN, label: t('Common.Header.NavBar.Login') },
   ];
 
   return { navItems };

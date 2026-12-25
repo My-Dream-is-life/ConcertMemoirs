@@ -42,7 +42,6 @@ const RotatingGallery: FC<RotatingGalleryProps> = ({ galleries }) => {
     () => galleries[currentIndex],
     [currentIndex, galleries]
   );
-  const particles = useMemo(() => <BaseParticles />, []);
 
   const handlePrev = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + total) % total);
@@ -100,7 +99,7 @@ const RotatingGallery: FC<RotatingGalleryProps> = ({ galleries }) => {
         }}
       />
 
-      {particles}
+      <BaseParticles />
 
       <Title
         level={2}
