@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Form } from 'antd';
+import type { FormInstance, FormRule } from 'antd';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
-import { CAPTCHA_CHARS, CAPTCHA_LENGTH, ROUTER_PATH } from '@/constants';
+import { ROUTER_PATH } from '@/constants';
 import { getAccessToken, setAccessToken } from '@/lib/token';
 import { getAuthApi } from '@/services/apis';
-import BaseError from '@/services/errors/baseError.ts';
-import NetworkError from '@/services/errors/networkError.ts';
-import ServerError from '@/services/errors/serverError.ts';
 import UnauthorizedError from '@/services/errors/unauthorizedError.ts';
+import { useAuthSubmit } from './useAuthSubmit';
 
 export interface LoginFormValues {
   username: string;
@@ -25,14 +23,6 @@ interface LoginLocationState {
   };
 }
 
-const REDIRECT_DELAY = 700;
-
-const createCaptchaCode = () =>
-  Array.from(
-    { length: CAPTCHA_LENGTH },
-    () => CAPTCHA_CHARS[Math.floor(Math.random() * CAPTCHA_CHARS.length)]
-  ).join('');
-
 const resolveRedirectPath = (state: unknown): string => {
   const from = (state as LoginLocationState | null)?.from;
   const pathname = from?.pathname;
@@ -44,18 +34,6 @@ const resolveRedirectPath = (state: unknown): string => {
   return `${pathname}${from?.search ?? ''}${from?.hash ?? ''}`;
 };
 
-const resolveLoginError = (error: unknown, t: TFunction): string => {
-  if (error instanceof UnauthorizedError) {
-    return error.message && error.message !== 'Unauthorized'
-      ? error.message
-      : t('Login.Error.Unauthorized');
-  }
-  if (error instanceof ServerError) return t('Login.Error.Server');
-  if (error instanceof NetworkError) return t('Login.Error.Network');
-  if (error instanceof BaseError) return error.message || t('Login.Error.Unknown');
-  return t('Login.Error.Unknown');
-};
-
 export const useLogin = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -65,11 +43,31 @@ export const useLogin = () => {
   const redirectPath = resolveRedirectPath(location.state);
   const fromProtected = Boolean((location.state as LoginLocationState | null)?.from);
 
-  const [captchaCode, setCaptchaCode] = useState(createCaptchaCode);
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
-  const redirectTimer = useRef<number | undefined>(undefined);
+  const submit = useCallback(async (values: LoginFormValues) => {
+    const { data } = await getAuthApi().loginApiAuthLoginPost(
+      values.username.trim(),
+      values.password
+    );
+    setAccessToken(data.access_token);
+  }, []);
+
+  const handleAuthError = useCallback(
+    (error: unknown, loginForm: FormInstance<LoginFormValues>) => {
+      if (error instanceof UnauthorizedError) {
+        loginForm.setFieldValue('password', '');
+      }
+    },
+    []
+  );
+
+  const { captchaCode, submitting, success, errorMessage, refreshCaptcha, handleFinish } =
+    useAuthSubmit<LoginFormValues>({
+      form,
+      scope: 'Login',
+      redirectTo: redirectPath,
+      submit,
+      onError: handleAuthError,
+    });
 
   useEffect(() => {
     if (getAccessToken()) {
@@ -77,57 +75,24 @@ export const useLogin = () => {
     }
   }, [navigate, redirectPath]);
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(redirectTimer.current);
-    },
-    []
-  );
-
-  const refreshCaptcha = useCallback(() => {
-    setCaptchaCode(createCaptchaCode());
-  }, []);
-
-  const handleFinish = useCallback(
-    async (values: LoginFormValues) => {
-      if (submitting || success) return;
-
-      if (values.captcha.trim().toUpperCase() !== captchaCode) {
-        form.setFields([
-          { name: 'captcha', value: '', errors: [t('Login.Error.CaptchaWrong')] },
-        ]);
-        refreshCaptcha();
-        return;
-      }
-
-      setErrorMessage('');
-      setSubmitting(true);
-
-      try {
-        const { data } = await getAuthApi().loginApiAuthLoginPost(
-          values.username.trim(),
-          values.password
-        );
-
-        setAccessToken(data.access_token);
-        setSuccess(true);
-        redirectTimer.current = window.setTimeout(
-          () => navigate(redirectPath, { replace: true }),
-          REDIRECT_DELAY
-        );
-      } catch (error) {
-        setErrorMessage(resolveLoginError(error, t));
-        form.setFields([{ name: 'captcha', value: '', errors: [] }]);
-        refreshCaptcha();
-      } finally {
-        setSubmitting(false);
-      }
-    },
-    [captchaCode, form, navigate, redirectPath, refreshCaptcha, submitting, success, t]
+  const rules = useMemo<{
+    username: FormRule[];
+    password: FormRule[];
+    captcha: FormRule[];
+  }>(
+    () => ({
+      username: [
+        { required: true, whitespace: true, message: t('Login.Error.UsernameRequired') },
+      ],
+      password: [{ required: true, message: t('Login.Error.PasswordRequired') }],
+      captcha: [{ required: true, message: t('Login.Error.CaptchaRequired') }],
+    }),
+    [t]
   );
 
   return {
     form,
+    rules,
     captchaCode,
     submitting,
     success,
