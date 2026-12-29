@@ -12,6 +12,7 @@ import MusicList from './pages/music/NewList';
 import MusicPlayer from './pages/music/player';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import { ROUTER_PATH } from './constants';
 
 const router = createBrowserRouter([
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
   {
     path: ROUTER_PATH.LOGIN,
     element: <Login />,
+  },
+  {
+    path: ROUTER_PATH.REGISTER,
+    element: <Register />,
   },
   {
     path: ROUTER_PATH.BASE,
